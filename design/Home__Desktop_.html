@@ -1,0 +1,757 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BORROWHOOD — Access More. Own Less.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="26bb4c1534fdace1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-charcoal': '#151716',
+        'on-dark-charcoal': '#F5F6F2',
+        'electric-lime': '#B7EF55',
+        'on-electric-lime': '#151716',
+        'off-white': '#F5F6F2',
+        'on-off-white': '#151716',
+        'grey-100': '#F0F1ED',
+        'grey-200': '#E2E3DF',
+        'grey-300': '#C5C7C3',
+        'grey-500': '#757875',
+        'grey-700': '#454745',
+        'grey-900': '#1A1C1B',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#151716',
+        'light-on-primary': '#F5F6F2',
+        'light-secondary': '#B7EF55',
+        'light-on-secondary': '#151716',
+        'light-surface': '#F5F6F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F1ED',
+        'light-surface-container': '#E2E3DF',
+        'light-surface-container-high': '#C5C7C3',
+        'light-on-surface': '#151716',
+        'light-on-surface-variant': '#454745',
+        'light-outline': '#757875',
+        'light-outline-variant': '#C5C7C3',
+        'dark-primary': '#B7EF55',
+        'dark-on-primary': '#151716',
+        'dark-secondary': '#F5F6F2',
+        'dark-on-secondary': '#151716',
+        'dark-surface': '#151716',
+        'dark-surface-container-lowest': '#1A1C1B',
+        'dark-surface-container-low': '#2E312F',
+        'dark-surface-container': '#454745',
+        'dark-surface-container-high': '#5D5F5D',
+        'dark-on-surface': '#F5F6F2',
+        'dark-on-surface-variant': '#C5C7C3',
+        'dark-outline': '#757875',
+        'dark-outline-variant': '#454745',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section': '64px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Demonstration Inventory Notice -->
+  <div class="bg-dark-charcoal text-on-dark-charcoal px-page-margin py-gutter-sm border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-block w-2 h-2 rounded-full bg-electric-lime shrink-0" aria-hidden="true"></span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+          Demonstration preview: All listings, prices (₹/day), TrustScores, and availability shown are fictional illustrative inventory.
+        </p>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-electric-lime shrink-0">DEMO MODE</span>
+    </div>
+  </div>
+
+  <!-- Global Header Shell -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+      <a href="#top" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-charcoal rounded-sm">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-dark-charcoal text-electric-lime font-headline text-title-md">B</span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg tracking-tight text-light-on-surface">BORROWHOOD</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+        <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface border-b-2 border-light-primary py-gutter-xs">Home</a>
+        <a href="#explore" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Explore Rentals</a>
+        <a href="#calculator" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Buy vs Borrow</a>
+        <a href="#trust" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Trust &amp; Safety</a>
+        <a href="#impact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">About</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- COMPONENT: button-tertiary -->
+        <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs border border-light-outline-variant font-label hover:border-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Dashboard</span>
+        </button>
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-electric-lime text-on-electric-lime px-gutter-md py-gutter-xs border border-electric-lime font-label hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">List an Item</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-page-margin py-section-sm">
+      <div class="grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-6 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-xs">
+            <span class="material-symbols-outlined text-body-md text-light-on-surface" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Peer-to-peer neighborhood gear sharing</span>
+          </div>
+
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface text-balance">Access More. Own Less.</h1>
+
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">Rent cameras, drones, gaming consoles, power tools, and camping gear from verified neighbors. Save money on occasional needs while idle items earn for their owners.</p>
+
+          <!-- COMPONENT: searchbar-standard -->
+          <form id="hero-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center w-full max-w-xl rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xs pl-gutter-md focus-within:border-light-primary transition-colors duration-state-change">
+            <input id="hero-search-input" type="search" aria-label="Search rentals" placeholder="Search Canon EOS 1500D, DJI Mini, PS5, or cordless drill..." class="w-full border-0 bg-transparent text-light-on-surface placeholder-light-on-surface-variant font-body text-body-md focus:ring-0 p-0">
+            <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center rounded-full bg-electric-lime text-on-electric-lime w-10 h-10 shrink-0 hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: button-primary -->
+            <a href="#explore" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-electric-lime text-on-electric-lime px-gutter-lg py-gutter-sm border border-electric-lime font-label hover:opacity-90 transition-opacity duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Rentals</span>
+            </a>
+            <!-- COMPONENT: button-secondary -->
+            <a href="#calculator" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm border border-light-primary font-label hover:opacity-90 transition-opacity duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Calculate Savings</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-span-6">
+          <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBv_7C-U5oeA85SD2rf6HkI9zgD8E0luJS5JtlOpO-d_zJ-ouz-ThQTmO5A6ewmtTAd2Naz_nnC81GK5QBRwmUzp04gwAA3QMIu_Yf_wTDz78DS45ZYUUKZe8pdTl25tO_ZtxOcRTpVsly3DAtTDa45jR2q4fmfuBiL0lXXC7fLPb67lhrhp_9bq_p-0fmLCIqQTSX2qJc_CLAumK4RhSr8ebGVFjwVs14GCREJwx0WqXcsFS0gyn84fOog" alt="Overhead studio arrangement of DSLR camera, folding drone, cordless drill, and wireless microphone" class="w-full aspect-[16/10] object-cover" data-stitch-original-src="b222073d13cb4d19===../../images/hero_gear_flatlay.jpg">
+            <div class="px-gutter-lg py-gutter-md bg-light-surface-container-lowest border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">6 Core Categories • Local Pickup</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Illustrative demo catalog starting at ₹150/day</p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md bg-electric-lime text-on-electric-lime px-gutter-md py-gutter-xs rounded-full tabular-nums">8 Demo Items</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories & Illustrative Inventory Section -->
+    <section id="explore" class="max-w-7xl mx-auto px-page-margin py-section-sm border-t border-light-outline-variant">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-end justify-between gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Illustrative Rentals Nearby</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Filter fictional demonstration inventory by category or maximum daily rate.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <label for="price-filter" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Max price:</label>
+            <select id="price-filter" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md px-gutter-md py-gutter-xs focus:border-light-primary focus:ring-0">
+              <option value="1000">Any price</option>
+              <option value="250">Up to ₹250/day</option>
+              <option value="450">Up to ₹450/day</option>
+              <option value="600">Up to ₹600/day</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div id="category-chips" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter by category">
+          <button data-category="All" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="cat-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary px-gutter-md py-gutter-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">All Categories (8)</span>
+          </button>
+          <button data-category="Creator Gear" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="cat-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs hover:border-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Creator Gear</span>
+          </button>
+          <button data-category="Gaming &amp; Tech" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="cat-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs hover:border-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Gaming &amp; Tech</span>
+          </button>
+          <button data-category="Tools &amp; DIY" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="cat-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs hover:border-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Tools &amp; DIY</span>
+          </button>
+          <button data-category="Adventure" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="cat-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs hover:border-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Adventure</span>
+          </button>
+          <button data-category="Events &amp; Parties" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="cat-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs hover:border-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Events &amp; Parties</span>
+          </button>
+          <button data-category="Sports &amp; Fitness" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="cat-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs hover:border-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Sports &amp; Fitness</span>
+          </button>
+        </div>
+
+        <!-- 8 Illustrative Product Cards -->
+        <div id="listings-grid" class="grid grid-cols-4 gap-gutter-lg items-stretch">
+
+          <!-- 1. Canon EOS 1500D -->
+          <article data-category="Creator Gear" data-price="450" data-title="canon eos 1500d camera dslr" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="listing-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full hover:border-light-primary transition-colors duration-state-change">
+            <div>
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfsZU9VYVVrrrR9plGnfvZVdVP1MT3vDMFC06TtT7IzNux4rzmGefZAlk_g9F_Q4XFgbdrkh1OZehBqpABbw5tm-P-HvNhrhYVHI2zHtX7xTS8vWCruj3DU_atskc5oOMA5TiE68zqgVWqrDZz2BitU6iWfRYexYHahJrurEU7RFhC0-XzlukNMekgA3WLhObZ3_88vAy0geFoWWggMZr3O7eD14XUBIeSYtkUI6AgqneuAh_JDlk1X2E" alt="Canon EOS 1500D DSLR camera" class="w-full h-full object-cover" data-stitch-original-src="be68c3a04dcb041c===../../images/canon_eos_1500d.jpg">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Canon EOS 1500D</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-electric-lime text-on-electric-lime px-gutter-sm py-gutter-xs rounded-full shrink-0 tabular-nums">98 Trust</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Creator Gear • Illustrative</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">24.1MP DSLR with 18-55mm kit lens, strap, and spare battery.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">₹450</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/day</span>
+              </div>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-md">Check Dates</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2. DJI Mini Drone -->
+          <article data-category="Creator Gear" data-price="800" data-title="dji mini drone quadcopter" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="listing-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full hover:border-light-primary transition-colors duration-state-change">
+            <div>
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrChNjZNMXxm8WWdPeS2CkR42G8JEf8TQhgeDKYoECShH67YvKJD6trxFYIAud2ZxzLoUXww7Ksu3WWgIo7RT08e4vu2RJRq2Y6DQCFGHBEZCzhdsgipFkUxejhGoqhJVtc6CnVkpMMjC2ISOMJStPK4fAaydkSVdET7kxZKTPOk3vwZzJrWgr9J4Cjr0hDV-GhUbar6u7MZm4FcjJxURg_kdQngQEHgCqG8TzGKLnpl9nyRYTKFzqbBpQ" alt="DJI Mini folding camera drone" class="w-full h-full object-cover" data-stitch-original-src="2846e3f85f917439===../../images/dji_mini_drone.jpg">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">DJI Mini Drone</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-electric-lime text-on-electric-lime px-gutter-sm py-gutter-xs rounded-full shrink-0 tabular-nums">97 Trust</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Creator Gear • Illustrative</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sub-249g 4K stabilized drone with 2 flight batteries and controller.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">₹800</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/day</span>
+              </div>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-md">Check Dates</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 3. Portable Projector -->
+          <article data-category="Events &amp; Parties" data-price="350" data-title="portable projector cinema" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="listing-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full hover:border-light-primary transition-colors duration-state-change">
+            <div>
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC43Wu5P0xsCkyt48gfVmoB68frD-IPqVDQ1t3O7Ho1gBCIKjWSZiWqryywz8EYNcYf84KwfUFY1zFok32wq1GEsqDxaxVYTsSioSew4d3Oc2YEIgkpGTKOCI0hdUXaq6PS9yoDMpUP2U4nGjPvc47onDanroULV8PF9rTVay0FyhDAH_McLTNxmM9uBRwiSyxMKO-0FAp2wKK4vIkjg_W3mBMlxoQ_SSuPg7_nTwFO5FskBCStxI-qJDknWFc" alt="Compact portable home cinema projector" class="w-full h-full object-cover" data-stitch-original-src="834afb888e7c9295===../../images/portable_projector.jpg">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Portable Projector</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-electric-lime text-on-electric-lime px-gutter-sm py-gutter-xs rounded-full shrink-0 tabular-nums">95 Trust</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Events &amp; Parties • Illustrative</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">1080p LED projector with HDMI cable and compact tabletop tripod.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">₹350</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/day</span>
+              </div>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-md">Check Dates</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 4. PS5 -->
+          <article data-category="Gaming &amp; Tech" data-price="500" data-title="ps5 playstation 5 console gaming" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="listing-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full hover:border-light-primary transition-colors duration-state-change">
+            <div>
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP79tanK9W8-yPkbea_QTiY-6e-haIS2M7ngOjNuXZpog9C2kK-fAPm3RPb9obh6oBGqAl0bqOr7xwJMPzPAlS400qw6FD3BrI3Ow-3we2UXgAs-wcCmw7WCoI9dJMJv6vm23O--TQTfeReSbNT1Xacs2K7V87iCkLNhxBz_218AgrIRFilu0kB_fGIrIWfEktJ-pzg7ls0x0hhsH8XbeNKZGgqpGELFuaNTMzHsGdPbR_xN0" alt="PlayStation 5 console with DualSense controller" class="w-full h-full object-cover" data-stitch-original-src="d2866528658ce270===../../images/ps5_console.jpg">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">PS5 Console</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-electric-lime text-on-electric-lime px-gutter-sm py-gutter-xs rounded-full shrink-0 tabular-nums">99 Trust</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Gaming &amp; Tech • Illustrative</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Disc edition console with two wireless controllers and HDMI 2.1 cable.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">₹500</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/day</span>
+              </div>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-md">Check Dates</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 5. Camping Tent -->
+          <article data-category="Adventure" data-price="250" data-title="camping tent outdoor adventure" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="listing-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full hover:border-light-primary transition-colors duration-state-change">
+            <div>
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB91jNtHQu3tWALy4DzN11JtHjW9iP35sqF5ln1iFKXuDqyMkSIBf4G7mqzSAgv40l3hQkvSYAbDnIllKObay3df88anyGF-99Zl4iOPCPej4J3zN5GTG10jK6dGJB7iH0BfcMLOXpgXHwynVuR0XzO6MqtCVnCwUeNAqLXEI7W0W2atoXltSn8xPITI_xVD90IyIr5bqAdXFrHpHiBPb0KW__sEVwcmXHXYWpUa-hFgXe_2e3JsA" alt="2-person waterproof dome camping tent" class="w-full h-full object-cover" data-stitch-original-src="fa5d2166ac5403c5===../../images/camping_tent.jpg">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Camping Tent</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-electric-lime text-on-electric-lime px-gutter-sm py-gutter-xs rounded-full shrink-0 tabular-nums">96 Trust</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Adventure • Illustrative</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">2-person waterproof dome tent with rainfly, poles, and carry bag.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">₹250</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/day</span>
+              </div>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-md">Check Dates</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 6. Cordless Drill -->
+          <article data-category="Tools &amp; DIY" data-price="150" data-title="cordless drill diy tool" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="listing-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full hover:border-light-primary transition-colors duration-state-change">
+            <div>
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrRDByY64K1YxjS-MxrCvGeZwH_LtaLcsj3GSleEpriWyrrsOY0bIjeTEEFE-ExqqiZAzot2yB-HH_6zyY4ITEWfGVr0ZJqJ03_Px2L98Zhj41XnXq1Yee8DKAnDFv_jGjmVCXKBfdhfgvKSJsrnr7m5IY3ox7naYEIGScPeaPmt5K22CHHMkMEvw6zspREIabUAqfI4qmbzd-NVv7WwDlen1YBDxXQlMpSPZY7c4fRJNPpOb6NwRwbA" alt="18V cordless drill driver kit" class="w-full h-full object-cover" data-stitch-original-src="33732ae42ec39c5d===../../images/cordless_drill.jpg">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cordless Drill</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-electric-lime text-on-electric-lime px-gutter-sm py-gutter-xs rounded-full shrink-0 tabular-nums">97 Trust</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tools &amp; DIY • Illustrative</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">18V brushless drill with masonry bit set, charger, and hard case.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">₹150</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/day</span>
+              </div>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-md">Check Dates</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 7. Bicycle -->
+          <article data-category="Sports &amp; Fitness" data-price="200" data-title="bicycle bike commuter sports" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="listing-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full hover:border-light-primary transition-colors duration-state-change">
+            <div>
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBkcmU0zK-pWdPueYqZXOCBYAivIGj1MD0mQsdrYiwMePKK8M70F44iMRNDuwdFaS-HXDVxg9W_mmwTE9aewGUHFU9-t8ofYCsUxilTfYCI3DuCmObhvoAIpH99JKRBqDwbcuPqZRuWITriMNuUO_esdXVGId0zOHx3T9me4ud7OVGP3eqTMo-ojgFWKX1p0IqcJhyeiYjqfM7mmS-MxxjwJZdCqjqb9tNnaU8y7KIXAW9lPWwtg" alt="Matte charcoal urban commuter bicycle" class="w-full h-full object-cover" data-stitch-original-src="3f95cd27b64a6acb===../../images/city_bicycle.jpg">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Urban Bicycle</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-electric-lime text-on-electric-lime px-gutter-sm py-gutter-xs rounded-full shrink-0 tabular-nums">94 Trust</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sports &amp; Fitness • Illustrative</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Lightweight 8-speed city frame with U-lock and rechargeable front light.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">₹200</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/day</span>
+              </div>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-md">Check Dates</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 8. Wireless Microphone -->
+          <article data-category="Creator Gear" data-price="250" data-title="wireless microphone audio creator" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="listing-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full hover:border-light-primary transition-colors duration-state-change">
+            <div>
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyz4HrqD4l89xb8qdS0MgfFKtE7s8PoG6bE-Pj60yBmIBaw7uC9sRyD1HqWWQH7dJiasW4FToSg78FI0hZ0FNFCIkZ3DIHyWz8s75nvmQWzQYGgMvRep9ouQ4Lbos9A1k40ebz1jruvrR5OmR3_JK41NMfHouSCgMIb6EnQwQDsOhQv7qBe35Sf7FzSo9zbo0JWwwZPTiaRn0_8LnJhZeQKSoRoeAvzj_MRuWzjkLvDwNUWC1L" alt="Dual wireless lavalier microphone kit" class="w-full h-full object-cover" data-stitch-original-src="955213c306aa5627===../../images/wireless_mic.jpg">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Wireless Microphone</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-electric-lime text-on-electric-lime px-gutter-sm py-gutter-xs rounded-full shrink-0 tabular-nums">98 Trust</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Creator Gear • Illustrative</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dual-channel clip-on wireless mic with USB-C, Lightning, and TRS cables.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">₹250</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/day</span>
+              </div>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-md">Check Dates</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+
+        <p id="empty-filter-msg" hidden data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant py-gutter-lg text-center">
+          No illustrative listings match that filter. Try clearing the search or raising the daily price limit.
+        </p>
+      </div>
+    </section>
+
+    <!-- Buy vs Borrow Calculator (Dark Charcoal Feature Band) -->
+    <section id="calculator" class="bg-dark-charcoal text-on-dark-charcoal py-section">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-5 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-electric-lime">BUY VS BORROW CALCULATOR</span>
+          <h2 data-design-text-token="display-md" class="font-headline text-display-md text-on-dark-charcoal text-balance">
+            See what borrowing saves before you buy.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+            Most specialty gear is used fewer than 10 days a year. Compare illustrative retail prices against short-term peer rentals.
+          </p>
+        </div>
+
+        <div class="col-span-7 rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="calc-item" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Select illustrative item</label>
+              <select id="calc-item" class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-electric-lime focus:ring-0">
+                <option value="42000|450|18">Canon EOS 1500D (₹450/day)</option>
+                <option value="54000|800|14">DJI Mini Drone (₹800/day)</option>
+                <option value="50000|500|22">PS5 Console (₹500/day)</option>
+                <option value="6500|150|8">Cordless Drill (₹150/day)</option>
+                <option value="18000|350|12">Portable Projector (₹350/day)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <label for="calc-days" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Rental duration</label>
+                <span id="calc-days-label" data-design-text-token="label-lg" class="font-label text-label-lg text-electric-lime tabular-nums">3 days</span>
+              </div>
+              <input id="calc-days" type="range" min="1" max="14" value="3" class="w-full accent-electric-lime cursor-pointer mt-gutter-sm">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
+            <div class="rounded-md bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Est. Retail Price</span>
+              <span id="calc-retail" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">₹42,000</span>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Borrow Total</span>
+              <span id="calc-borrow" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">₹1,350</span>
+            </div>
+            <div class="rounded-md bg-electric-lime text-on-electric-lime p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-electric-lime">You Save</span>
+              <span id="calc-savings" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-electric-lime tabular-nums">₹40,650</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TrustScore, Handover Checklist & Impact Tracker -->
+    <section id="trust" class="max-w-7xl mx-auto px-page-margin py-section">
+      <div class="grid grid-cols-12 gap-gutter-xl">
+        <!-- TrustScore & Handover Checklist -->
+        <div class="col-span-7 flex flex-col gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">TrustScore &amp; Handover Checklist</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Every peer transaction follows a transparent 4-step verification protocol so gear returns in the exact condition it left.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Verified ID &amp; TrustScore</span>
+                <span class="material-symbols-outlined text-light-on-surface" aria-hidden="true">badge</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Government ID check plus a 0–100 score built from on-time returns and verified handovers.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. Timestamped Photos</span>
+                <span class="material-symbols-outlined text-light-on-surface" aria-hidden="true">photo_camera</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Both parties log 4-angle condition photos at pickup and return before deposit release.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Accessory Count</span>
+                <span class="material-symbols-outlined text-light-on-surface" aria-hidden="true">checklist</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Interactive itemization of chargers, batteries, lenses, and cases prevents missing parts.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">4. Digital Sign-off</span>
+                <span class="material-symbols-outlined text-light-on-surface" aria-hidden="true">task_alt</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">One-tap handover confirmation starts the rental clock and protects both sides.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Impact Tracker -->
+        <div id="impact" class="col-span-5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">ILLUSTRATIVE IMPACT TRACKER</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Shared gear keeps products in use longer.</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sample demonstration metrics showing how local borrowing offsets new manufacturing demand.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between py-gutter-sm border-b border-light-surface-container-low">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Demo Rentals Completed</span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">1,240</span>
+            </div>
+            <div class="flex items-center justify-between py-gutter-sm border-b border-light-surface-container-low">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Illustrative Borrower Savings</span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">₹18.4L</span>
+            </div>
+            <div class="flex items-center justify-between py-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Estimated CO₂e Avoided</span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm bg-electric-lime text-on-electric-lime px-gutter-sm py-gutter-xs rounded-full tabular-nums">4,820 kg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer Shell -->
+  <footer class="bg-dark-charcoal text-on-dark-charcoal border-t border-dark-outline-variant py-section-sm">
+    <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-electric-lime text-on-electric-lime font-headline text-title-md">B</span>
+          <div>
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-on-dark-charcoal">BORROWHOOD</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Access More. Own Less.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#explore" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Explore Rentals</a>
+          <a href="#calculator" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Buy vs Borrow</a>
+          <a href="#trust" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Trust &amp; Safety</a>
+          <a href="#impact" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">About</a>
+        </div>
+      </div>
+      <div class="pt-gutter-md border-t border-dark-outline-variant flex items-center justify-between">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+          Fictional demonstration marketplace. All inventory, daily prices, and availability are illustrative.
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">BORROWHOOD Prototype</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var activeCategory = 'All';
+      var searchQuery = '';
+      var maxPrice = 1000;
+
+      var cards = document.querySelectorAll('.listing-card');
+      var emptyMsg = document.getElementById('empty-filter-msg');
+      var chips = document.querySelectorAll('.cat-chip');
+      var searchInput = document.getElementById('hero-search-input');
+      var searchForm = document.getElementById('hero-search-form');
+      var priceSelect = document.getElementById('price-filter');
+
+      function applyFilters() {
+        var visible = 0;
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category');
+          var price = parseInt(card.getAttribute('data-price'), 10);
+          var title = card.getAttribute('data-title');
+          var matchCat = activeCategory === 'All' || cat === activeCategory;
+          var matchPrice = price <= maxPrice;
+          var matchSearch = !searchQuery || title.indexOf(searchQuery) !== -1 || cat.toLowerCase().indexOf(searchQuery) !== -1;
+          if (matchCat && matchPrice && matchSearch) {
+            card.hidden = false;
+            visible++;
+          } else {
+            card.hidden = true;
+          }
+        });
+        if (emptyMsg) emptyMsg.hidden = visible > 0;
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeCategory = chip.getAttribute('data-category');
+          chips.forEach(function (c) {
+            var isSelected = c === chip;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              c.className = 'cat-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary px-gutter-md py-gutter-xs transition-colors duration-state-change';
+            } else {
+              c.className = 'cat-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs hover:border-light-primary transition-colors duration-state-change';
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          searchQuery = searchInput.value.trim().toLowerCase();
+          applyFilters();
+        });
+      }
+
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          searchQuery = searchInput.value.trim().toLowerCase();
+          applyFilters();
+          document.getElementById('explore').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      if (priceSelect) {
+        priceSelect.addEventListener('change', function () {
+          maxPrice = parseInt(priceSelect.value, 10);
+          applyFilters();
+        });
+      }
+
+      // Buy vs Borrow Calculator
+      var calcItem = document.getElementById('calc-item');
+      var calcDays = document.getElementById('calc-days');
+      var calcDaysLabel = document.getElementById('calc-days-label');
+      var calcRetail = document.getElementById('calc-retail');
+      var calcBorrow = document.getElementById('calc-borrow');
+      var calcSavings = document.getElementById('calc-savings');
+
+      function updateCalc() {
+        var parts = calcItem.value.split('|');
+        var retail = parseInt(parts[0], 10);
+        var daily = parseInt(parts[1], 10);
+        var days = parseInt(calcDays.value, 10);
+        var borrowTotal = daily * days;
+        var savings = Math.max(0, retail - borrowTotal);
+
+        calcDaysLabel.textContent = days + (days === 1 ? ' day' : ' days');
+        calcRetail.textContent = '₹' + retail.toLocaleString('en-IN');
+        calcBorrow.textContent = '₹' + borrowTotal.toLocaleString('en-IN');
+        calcSavings.textContent = '₹' + savings.toLocaleString('en-IN');
+      }
+
+      if (calcItem && calcDays) {
+        calcItem.addEventListener('change', updateCalc);
+        calcDays.addEventListener('input', updateCalc);
+        updateCalc();
+      }
+    })();
+  </script>
+
+
+</body></html>

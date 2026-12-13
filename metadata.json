@@ -1,0 +1,6 @@
+{
+  "name": "BORROWHOOD",
+  "description": "Peer-to-peer neighborhood gear sharing marketplace. Rent cameras, drones, gaming consoles, power tools, and camping gear from verified neighbors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
