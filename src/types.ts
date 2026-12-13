@@ -51,3 +51,10 @@ export interface Booking {
   handover: HandoverChecklistState;
   createdAt: string;
 }
+
+export interface DemoUser {
+  name: string;
+  email: string;
+  isTemporarySignup?: boolean;
+}
+

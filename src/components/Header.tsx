@@ -1,15 +1,22 @@
 import { useState } from 'react';
+import { DemoUser } from '../types';
 
 interface HeaderProps {
+  currentUser: DemoUser | null;
   activeBookingCount: number;
   onOpenDashboard: () => void;
   onOpenListModal: () => void;
+  onOpenAuthModal: () => void;
+  onLogout: () => void;
 }
 
 export function Header({
+  currentUser,
   activeBookingCount,
   onOpenDashboard,
   onOpenListModal,
+  onOpenAuthModal,
+  onLogout,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -29,22 +36,22 @@ export function Header({
             />
             <p className="font-body text-body-sm text-dark-on-surface-variant text-center md:text-left">
               <span className="md:hidden">
-                Demo inventory: all prices &amp; availability are illustrative.
+                DEMO MODE – No real authentication · Illustrative inventory.
               </span>
               <span className="hidden md:inline">
-                Demonstration preview: All listings, prices (₹/day), TrustScores, and availability shown are fictional illustrative inventory.
+                Demonstration preview: All listings, prices (₹/day), TrustScores, and accounts are simulated for demonstration.
               </span>
             </p>
           </div>
-          <span className="hidden md:inline font-label text-label-sm text-electric-lime shrink-0">
-            DEMO MODE
+          <span className="hidden md:inline font-label text-label-sm text-electric-lime shrink-0 whitespace-nowrap">
+            DEMO MODE – No real authentication
           </span>
         </div>
       </div>
 
       {/* Global Header Shell */}
       <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin h-14 md:h-16 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+        <div className="max-w-7xl mx-auto px-page-margin-mobile md:px-page-margin h-14 md:h-16 flex items-center justify-between gap-gutter-sm lg:gap-gutter-lg">
           <a
             href="#top"
             className="flex items-center gap-gutter-xs md:gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-charcoal rounded-sm"
@@ -58,7 +65,7 @@ export function Header({
           </a>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-gutter-lg">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-gutter-lg">
             <a
               href="#top"
               className="font-label text-label-lg text-light-on-surface border-b-2 border-light-primary py-gutter-xs whitespace-nowrap shrink-0"
@@ -99,12 +106,13 @@ export function Header({
               className="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs border border-light-outline-variant font-label hover:border-light-primary transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span className="font-label text-label-md">Dashboard</span>
-              {activeBookingCount > 0 && (
+              {currentUser && activeBookingCount > 0 && (
                 <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-dark-charcoal text-electric-lime font-label text-label-sm tabular-nums">
                   {activeBookingCount}
                 </span>
               )}
             </button>
+
             <button
               type="button"
               onClick={onOpenListModal}
@@ -115,10 +123,51 @@ export function Header({
               </span>
               <span className="font-label text-label-md">List an Item</span>
             </button>
+
+            {currentUser ? (
+              <div className="flex items-center gap-gutter-xs pl-gutter-xs border-l border-light-outline-variant">
+                <span
+                  title={currentUser.email}
+                  className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface max-w-[130px] truncate"
+                >
+                  <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
+                    account_circle
+                  </span>
+                  <span className="truncate">{currentUser.name}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  className="inline-flex items-center justify-center rounded-full bg-dark-charcoal text-on-dark-charcoal px-gutter-md py-gutter-xs font-label text-label-md hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={onOpenAuthModal}
+                className="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-charcoal text-on-dark-charcoal px-gutter-md py-gutter-xs border border-dark-charcoal font-label text-label-md hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  login
+                </span>
+                <span>Login</span>
+              </button>
+            )}
           </div>
 
           {/* Mobile Actions */}
           <div className="flex md:hidden items-center gap-gutter-xs shrink-0">
+            {!currentUser && (
+              <button
+                type="button"
+                onClick={onOpenAuthModal}
+                className="inline-flex items-center justify-center rounded-full bg-dark-charcoal text-on-dark-charcoal px-gutter-md py-gutter-xs font-label text-label-md whitespace-nowrap cursor-pointer"
+              >
+                Login
+              </button>
+            )}
             <button
               type="button"
               onClick={onOpenListModal}
@@ -143,12 +192,54 @@ export function Header({
           </div>
         </div>
 
-        {/* Collapsible Mobile Menu */}
+        {/* Collapsible Mobile / Tablet Menu */}
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="md:hidden px-page-margin-mobile py-gutter-md bg-light-surface-container-lowest border-t border-light-outline-variant flex flex-col gap-gutter-sm"
+            className="lg:hidden px-page-margin-mobile py-gutter-md bg-light-surface-container-lowest border-t border-light-outline-variant flex flex-col gap-gutter-sm"
           >
+            {currentUser ? (
+              <div className="flex items-center justify-between gap-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm mb-gutter-xs">
+                <div className="flex items-center gap-gutter-xs min-w-0">
+                  <span className="material-symbols-outlined text-title-md text-light-on-surface shrink-0" aria-hidden="true">
+                    account_circle
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-label text-label-md text-light-on-surface truncate">
+                      {currentUser.name}
+                    </p>
+                    <p className="font-body text-body-sm text-light-on-surface-variant truncate">
+                      {currentUser.email}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onLogout();
+                  }}
+                  className="rounded-full bg-dark-charcoal text-on-dark-charcoal px-gutter-md py-gutter-xs font-label text-label-sm shrink-0 cursor-pointer"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenAuthModal();
+                }}
+                className="flex items-center justify-center gap-gutter-xs w-full rounded-full bg-dark-charcoal text-on-dark-charcoal px-gutter-md py-gutter-sm font-label text-label-md cursor-pointer mb-gutter-xs"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  login
+                </span>
+                <span>Login / Sign Up (Demo)</span>
+              </button>
+            )}
+
             <a
               href="#explore"
               onClick={handleMobileNavClick}
@@ -187,7 +278,7 @@ export function Header({
             >
               <span>Open Dashboard</span>
               <span className="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full bg-dark-charcoal text-electric-lime font-label text-label-sm tabular-nums">
-                {activeBookingCount}
+                {currentUser ? activeBookingCount : '—'}
               </span>
             </button>
           </nav>

@@ -4,6 +4,7 @@
  */
 
 import { useEffect, useMemo, useState } from 'react';
+import { AuthModal, AuthModalMode } from './components/AuthModal';
 import { BookingModal } from './components/BookingModal';
 import { BuyVsBorrowCalculator } from './components/BuyVsBorrowCalculator';
 import { DashboardDrawer } from './components/DashboardDrawer';
@@ -14,7 +15,8 @@ import { HeroSection } from './components/HeroSection';
 import { ListItemModal } from './components/ListItemModal';
 import { TrustAndImpactSection } from './components/TrustAndImpactSection';
 import { INITIAL_BOOKINGS, INITIAL_ITEMS } from './data/catalog';
-import { Booking, GearCategory, GearItem, HandoverChecklistState } from './types';
+import { DEMO_ACCOUNT, loadDemoSession, saveDemoSession } from './data/demoAuth';
+import { Booking, DemoUser, GearCategory, GearItem, HandoverChecklistState } from './types';
 
 const STORAGE_ITEMS_KEY = 'borrowhood_items_v1';
 const STORAGE_BOOKINGS_KEY = 'borrowhood_bookings_v1';
@@ -59,9 +61,19 @@ function loadStoredBookings(): Booking[] {
   }
 }
 
+interface TempRegisteredAccount {
+  name: string;
+  email: string;
+  password: string;
+}
+
 export default function App() {
   const [items, setItems] = useState<GearItem[]>(loadStoredItems);
   const [bookings, setBookings] = useState<Booking[]>(loadStoredBookings);
+
+  // Simulated frontend-only demo auth state (never stores passwords in localStorage/sessionStorage)
+  const [currentUser, setCurrentUser] = useState<DemoUser | null>(loadDemoSession);
+  const [tempAccounts, setTempAccounts] = useState<TempRegisteredAccount[]>([]);
 
   const [activeCategory, setActiveCategory] = useState<'All' | GearCategory>('All');
   const [maxPrice, setMaxPrice] = useState<number>(10000);
@@ -70,6 +82,12 @@ export default function App() {
   const [selectedItemForBooking, setSelectedItemForBooking] = useState<GearItem | null>(null);
   const [isListModalOpen, setIsListModalOpen] = useState<boolean>(false);
   const [isDashboardOpen, setIsDashboardOpen] = useState<boolean>(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
+  const [authModalMode, setAuthModalMode] = useState<AuthModalMode>('login');
+
+  useEffect(() => {
+    saveDemoSession(currentUser);
+  }, [currentUser]);
 
   useEffect(() => {
     try {
@@ -131,6 +149,64 @@ export default function App() {
     [items]
   );
 
+  const handleVerifyLogin = (email: string, password: string): DemoUser | null => {
+    const normalizedEmail = email.trim().toLowerCase();
+    if (
+      normalizedEmail === DEMO_ACCOUNT.email.toLowerCase() &&
+      password === DEMO_ACCOUNT.password
+    ) {
+      return {
+        name: DEMO_ACCOUNT.name,
+        email: DEMO_ACCOUNT.email,
+        isTemporarySignup: false,
+      };
+    }
+
+    const tempMatch = tempAccounts.find(
+      (acc) => acc.email.toLowerCase() === normalizedEmail && acc.password === password
+    );
+    if (tempMatch) {
+      return {
+        name: tempMatch.name,
+        email: tempMatch.email,
+        isTemporarySignup: true,
+      };
+    }
+
+    return null;
+  };
+
+  const handleRegisterTempUser = (name: string, email: string, password: string): DemoUser => {
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    setTempAccounts((prev) => [
+      ...prev.filter((a) => a.email.toLowerCase() !== trimmedEmail.toLowerCase()),
+      { name: trimmedName, email: trimmedEmail, password },
+    ]);
+    return {
+      name: trimmedName,
+      email: trimmedEmail,
+      isTemporarySignup: true,
+    };
+  };
+
+  const handleContinueAsDemo = () => {
+    setCurrentUser({
+      name: DEMO_ACCOUNT.name,
+      email: DEMO_ACCOUNT.email,
+      isTemporarySignup: false,
+    });
+  };
+
+  const handleLogout = () => {
+    setCurrentUser(null);
+  };
+
+  const handleOpenAuthModal = (mode: AuthModalMode = 'login') => {
+    setAuthModalMode(mode);
+    setIsAuthModalOpen(true);
+  };
+
   const handleResetFilters = () => {
     setActiveCategory('All');
     setMaxPrice(10000);
@@ -140,7 +216,6 @@ export default function App() {
   const handleConfirmBooking = (booking: Booking) => {
     setBookings((prev) => [booking, ...prev]);
 
-    // Mark booked dates on the item so subsequent checks reflect availability
     const start = new Date(booking.startDate);
     const end = new Date(booking.endDate);
     const newlyBooked: string[] = [];
@@ -163,7 +238,10 @@ export default function App() {
   };
 
   const handleCreateItem = (newItem: GearItem) => {
-    setItems((prev) => [newItem, ...prev]);
+    const itemWithOwner: GearItem = currentUser
+      ? { ...newItem, ownerName: `${currentUser.name} (Demo)` }
+      : newItem;
+    setItems((prev) => [itemWithOwner, ...prev]);
     setActiveCategory('All');
     setMaxPrice(10000);
     setSearchQuery('');
@@ -227,9 +305,12 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
       <Header
+        currentUser={currentUser}
         activeBookingCount={activeBookingCount}
         onOpenDashboard={() => setIsDashboardOpen(true)}
         onOpenListModal={() => setIsListModalOpen(true)}
+        onOpenAuthModal={() => handleOpenAuthModal('login')}
+        onLogout={handleLogout}
       />
 
       <main id="top" className="flex-1 flex flex-col gap-gutter-xl md:gap-0 pb-section-sm md:pb-0">
@@ -266,6 +347,15 @@ export default function App() {
 
       <Footer />
 
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        initialMode={authModalMode}
+        onClose={() => setIsAuthModalOpen(false)}
+        onLoginSuccess={(user) => setCurrentUser(user)}
+        onVerifyLogin={handleVerifyLogin}
+        onRegisterTempUser={handleRegisterTempUser}
+      />
+
       <BookingModal
         item={selectedItemForBooking}
         onClose={() => setSelectedItemForBooking(null)}
@@ -282,6 +372,10 @@ export default function App() {
       <DashboardDrawer
         isOpen={isDashboardOpen}
         onClose={() => setIsDashboardOpen(false)}
+        currentUser={currentUser}
+        onOpenAuthModal={() => handleOpenAuthModal('login')}
+        onContinueAsDemo={handleContinueAsDemo}
+        onLogout={handleLogout}
         bookings={bookings}
         userListedItems={userListedItems}
         onToggleHandoverStep={handleToggleHandoverStep}
