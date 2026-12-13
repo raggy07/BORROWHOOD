@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { FALLBACK_IMAGE_URL } from '../data/catalog';
 
 interface ResilientImageProps {
   src: string;
@@ -13,9 +14,15 @@ export function ResilientImage({
   className = 'w-full h-full object-cover',
   fallbackIcon = 'photo_camera',
 }: ResilientImageProps) {
-  const [hasError, setHasError] = useState(false);
+  const [stage, setStage] = useState<'primary' | 'fallback' | 'error'>(() =>
+    src ? 'primary' : 'fallback'
+  );
 
-  if (hasError || !src) {
+  useEffect(() => {
+    setStage(src ? 'primary' : 'fallback');
+  }, [src]);
+
+  if (stage === 'error') {
     return (
       <div
         role="img"
@@ -35,12 +42,16 @@ export function ResilientImage({
     );
   }
 
+  const activeSrc = stage === 'primary' ? src : FALLBACK_IMAGE_URL;
+
   return (
     <img
-      src={src}
+      src={activeSrc}
       alt={alt}
-      referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
+      loading="lazy"
+      onError={() => {
+        setStage((prev) => (prev === 'primary' ? 'fallback' : 'error'));
+      }}
       className={className}
     />
   );

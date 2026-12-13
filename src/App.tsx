@@ -19,12 +19,23 @@ import { Booking, GearCategory, GearItem, HandoverChecklistState } from './types
 const STORAGE_ITEMS_KEY = 'borrowhood_items_v1';
 const STORAGE_BOOKINGS_KEY = 'borrowhood_bookings_v1';
 
+const INITIAL_IMAGE_MAP = new Map(INITIAL_ITEMS.map((item) => [item.id, item.imageUrl]));
+
+function normalizeItemImage(item: GearItem): GearItem {
+  const localUrl = INITIAL_IMAGE_MAP.get(item.id);
+  if (localUrl && (!item.imageUrl || item.imageUrl.includes('lh3.googleusercontent.com'))) {
+    return { ...item, imageUrl: localUrl };
+  }
+  return item;
+}
+
 function loadStoredItems(): GearItem[] {
   try {
     const raw = localStorage.getItem(STORAGE_ITEMS_KEY);
     if (!raw) return INITIAL_ITEMS;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_ITEMS;
+    if (!Array.isArray(parsed) || parsed.length === 0) return INITIAL_ITEMS;
+    return parsed.map(normalizeItemImage);
   } catch {
     return INITIAL_ITEMS;
   }
@@ -35,7 +46,14 @@ function loadStoredBookings(): Booking[] {
     const raw = localStorage.getItem(STORAGE_BOOKINGS_KEY);
     if (!raw) return INITIAL_BOOKINGS;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : INITIAL_BOOKINGS;
+    if (!Array.isArray(parsed)) return INITIAL_BOOKINGS;
+    return parsed.map((booking: Booking) => {
+      const localUrl = INITIAL_IMAGE_MAP.get(booking.itemId);
+      if (localUrl && (!booking.itemImageUrl || booking.itemImageUrl.includes('lh3.googleusercontent.com'))) {
+        return { ...booking, itemImageUrl: localUrl };
+      }
+      return booking;
+    });
   } catch {
     return INITIAL_BOOKINGS;
   }
